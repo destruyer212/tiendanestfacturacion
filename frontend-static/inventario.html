@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Inventario - Sistema POS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🏪 Sistema POS Profesional</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">📊 Dashboard</a></li>
+                <li><a href="ventas.html">💰 Ventas</a></li>
+                <li><a href="productos.html">🛍️ Productos</a></li>
+                <li><a href="inventario.html" class="active">📦 Inventario</a></li>
+                <li><a href="kardex.html">📋 Kardex</a></li>
+                <li><a href="clientes.html">👥 Clientes</a></li>
+                <li><a href="reportes.html">📈 Reportes</a></li>
+                <li><a href="caja.html">💵 Caja</a></li>
+                <li><a href="proveedores.html">🚚 Proveedores</a></li>
+                <li><a href="compras.html">🛒 Compras</a></li>
+                <li><a href="configuracion.html">⚙️ Config</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h2>📦 Gestión de Inventario</h2>
+                <p style="color: var(--text-light); margin-top: 0.5rem;">Control completo de stock y productos</p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="exportarInventario()">
+                    📥 Exportar Excel
+                </button>
+                <button class="btn btn-primary" onclick="cargarInventario()">
+                    🔄 Actualizar
+                </button>
+            </div>
+        </div>
+
+        <!-- Resumen del Inventario Mejorado -->
+        <div class="resumen-cards" id="resumenInventario">
+            <div class="resumen-card info">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3>Total Productos</h3>
+                    <span style="font-size: 2rem;">📦</span>
+                </div>
+                <p class="resumen-valor" id="totalProductos">-</p>
+                <p style="color: var(--text-light); font-size: 0.85rem; margin-top: 0.5rem;">Productos activos</p>
+            </div>
+            <div class="resumen-card success">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3>Total Stock</h3>
+                    <span style="font-size: 2rem;">📊</span>
+                </div>
+                <p class="resumen-valor" id="totalStock">-</p>
+                <p style="color: var(--text-light); font-size: 0.85rem; margin-top: 0.5rem;">Unidades disponibles</p>
+            </div>
+            <div class="resumen-card">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3>Valor Total</h3>
+                    <span style="font-size: 2rem;">💵</span>
+                </div>
+                <p class="resumen-valor" id="valorTotal">-</p>
+                <p style="color: var(--text-light); font-size: 0.85rem; margin-top: 0.5rem;">Valor del inventario</p>
+            </div>
+            <div class="resumen-card warning">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3>Bajo Stock</h3>
+                    <span style="font-size: 2rem;">⚠️</span>
+                </div>
+                <p class="resumen-valor" id="bajoStock">-</p>
+                <p style="color: var(--text-light); font-size: 0.85rem; margin-top: 0.5rem;">Requieren atención</p>
+            </div>
+            <div class="resumen-card danger">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3>Sin Stock</h3>
+                    <span style="font-size: 2rem;">🚫</span>
+                </div>
+                <p class="resumen-valor" id="sinStock">-</p>
+                <p style="color: var(--text-light); font-size: 0.85rem; margin-top: 0.5rem;">Agotados</p>
+            </div>
+        </div>
+
+        <!-- Filtros Avanzados -->
+        <div class="filtros-section">
+            <div class="filtro-group" style="grid-column: span 2;">
+                <label>🔍 Buscar Producto</label>
+                <input type="text" id="buscarProducto" placeholder="Buscar por nombre, código o código de barras..." 
+                       class="input-search" onkeyup="filtrarProductos()">
+            </div>
+            <div class="filtro-group">
+                <label>Categoría</label>
+                <select id="filtroCategoria" class="select-filter" onchange="filtrarProductos()">
+                    <option value="">Todas las categorías</option>
+                </select>
+            </div>
+            <div class="filtro-group">
+                <label>Estado de Stock</label>
+                <select id="filtroStock" class="select-filter" onchange="filtrarProductos()">
+                    <option value="">Todos</option>
+                    <option value="sin-stock">Sin Stock</option>
+                    <option value="bajo-stock">Bajo Stock (< 10)</option>
+                    <option value="normal">Stock Normal</option>
+                    <option value="alto">Stock Alto (> 50)</option>
+                </select>
+            </div>
+            <div class="filtro-group">
+                <label>Ordenar Por</label>
+                <select id="ordenarPor" class="select-filter" onchange="filtrarProductos()">
+                    <option value="nombre">Nombre (A-Z)</option>
+                    <option value="stock-asc">Stock (Menor a Mayor)</option>
+                    <option value="stock-desc">Stock (Mayor a Menor)</option>
+                    <option value="precio-asc">Precio (Menor a Mayor)</option>
+                    <option value="precio-desc">Precio (Mayor a Menor)</option>
+                    <option value="valor-desc">Valor Total (Mayor a Menor)</option>
+                </select>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: end;">
+                <button class="btn btn-secondary" onclick="limpiarFiltros()">🔄 Limpiar</button>
+                <button class="btn btn-primary" onclick="exportarInventario()">📥 Exportar</button>
+            </div>
+        </div>
+
+        <!-- Tabla de Inventario Mejorada -->
+        <div class="table-container">
+            <div style="padding: 1.5rem; border-bottom: 2px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="color: var(--primary-color); font-size: 1.25rem; font-weight: 700;">Lista de Productos</h3>
+                <span id="contadorProductos" style="color: var(--text-light); font-weight: 600;">0 productos</span>
+            </div>
+            <table class="data-table" id="tablaInventario">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio Unit.</th>
+                        <th>Stock</th>
+                        <th>Valor Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyInventario">
+                    <tr>
+                        <td colspan="8" class="loading">
+                            <div class="spinner"></div>
+                            <p>Cargando inventario...</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Sistema POS Profesional - Tienda. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Modal para Detalles de Producto -->
+    <div id="modalProducto" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📦 Detalles del Producto</h3>
+                <button class="modal-close" onclick="cerrarModal()">&times;</button>
+            </div>
+            <div id="modalProductoContent">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/inventario.js"></script>
+</body>
+</html>

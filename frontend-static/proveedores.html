@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proveedores - Sistema POS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🏪 Sistema POS Profesional</h1>
+            <div id="userInfo" style="display: flex; align-items: center; gap: 1rem; margin-left: auto; margin-right: 1rem;"></div>
+            <ul class="nav-menu">
+                <li><a href="index.html">📊 Dashboard</a></li>
+                <li><a href="ventas.html">💰 Ventas</a></li>
+                <li><a href="productos.html">🛍️ Productos</a></li>
+                <li><a href="inventario.html">📦 Inventario</a></li>
+                <li><a href="kardex.html">📋 Kardex</a></li>
+                <li><a href="clientes.html">👥 Clientes</a></li>
+                <li><a href="reportes.html">📈 Reportes</a></li>
+                <li><a href="caja.html">💵 Caja</a></li>
+                <li><a href="proveedores.html" class="active">🚚 Proveedores</a></li>
+                <li><a href="compras.html">🛒 Compras</a></li>
+                <li><a href="configuracion.html">⚙️ Config</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h2>🚚 Gestión de Proveedores</h2>
+                <p style="color: var(--text-light); margin-top: 0.5rem;">Administración de proveedores y compras</p>
+            </div>
+            <button class="btn btn-success" onclick="abrirModalNuevoProveedor()">➕ Nuevo Proveedor</button>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros-section">
+            <div class="filtro-group" style="grid-column: span 2;">
+                <label>🔍 Buscar Proveedor</label>
+                <input type="text" id="buscarProveedor" placeholder="Buscar por nombre, RUC, teléfono o email..." 
+                       class="input-search" onkeyup="filtrarProveedores()">
+            </div>
+            <div class="filtro-group">
+                <label>Estado</label>
+                <select id="filtroEstado" class="select-filter" onchange="filtrarProveedores()">
+                    <option value="">Todos</option>
+                    <option value="activo">Activos</option>
+                    <option value="inactivo">Inactivos</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Resumen -->
+        <div class="resumen-cards" style="margin-top: 2rem;">
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">🚚</div>
+                <div>
+                    <h3 id="totalProveedores">0</h3>
+                    <p>Total Proveedores</p>
+                </div>
+            </div>
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background: linear-gradient(135deg, #10b981, #059669);">✅</div>
+                <div>
+                    <h3 id="proveedoresActivos">0</h3>
+                    <p>Proveedores Activos</p>
+                </div>
+            </div>
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">📦</div>
+                <div>
+                    <h3 id="comprasMes">0</h3>
+                    <p>Compras este Mes</p>
+                </div>
+            </div>
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">💰</div>
+                <div>
+                    <h3 id="montoCompras">S/ 0.00</h3>
+                    <p>Monto en Compras</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Proveedores -->
+        <div class="card-form" style="margin-top: 2rem;">
+            <h3>📋 Lista de Proveedores</h3>
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>RUC/DNI</th>
+                            <th>Nombre</th>
+                            <th>Contacto</th>
+                            <th>Teléfono</th>
+                            <th>Email</th>
+                            <th>Dirección</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProveedores">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 3rem; color: var(--text-light);">
+                                <div class="spinner"></div>
+                                <p>Cargando proveedores...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Nuevo/Editar Proveedor -->
+    <div id="modalProveedor" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="tituloModalProveedor">Nuevo Proveedor</h3>
+                <span class="close" onclick="cerrarModalProveedor()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="formProveedor" onsubmit="guardarProveedor(event)">
+                    <div class="form-group">
+                        <label>RUC/DNI *</label>
+                        <input type="text" id="rucProveedor" class="input-field" required placeholder="12345678901">
+                    </div>
+                    <div class="form-group">
+                        <label>Razón Social / Nombre *</label>
+                        <input type="text" id="nombreProveedor" class="input-field" required placeholder="Nombre del proveedor">
+                    </div>
+                    <div class="form-group">
+                        <label>Contacto</label>
+                        <input type="text" id="contactoProveedor" class="input-field" placeholder="Nombre del contacto">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono *</label>
+                        <input type="tel" id="telefonoProveedor" class="input-field" required placeholder="987654321">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="emailProveedor" class="input-field" placeholder="proveedor@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección</label>
+                        <textarea id="direccionProveedor" class="input-field" rows="2" placeholder="Dirección completa"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select id="estadoProveedor" class="input-field">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+                    <input type="hidden" id="proveedorId">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="cerrarModalProveedor()">Cancelar</button>
+                <button class="btn btn-primary" onclick="document.getElementById('formProveedor').requestSubmit()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Sistema POS Profesional - Tienda. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/proveedores.js"></script>
+</body>
+</html>

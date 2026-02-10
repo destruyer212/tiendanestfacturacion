@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema POS Profesional</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🏪 Sistema POS Profesional</h1>
+            <div id="userInfo" style="display: flex; align-items: center; gap: 1rem; margin-left: auto; margin-right: 1rem;"></div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">📊 Dashboard</a></li>
+                <li><a href="ventas.html">💰 Ventas</a></li>
+                <li><a href="productos.html">🛍️ Productos</a></li>
+                <li><a href="inventario.html">📦 Inventario</a></li>
+                <li><a href="kardex.html">📋 Kardex</a></li>
+                <li><a href="clientes.html">👥 Clientes</a></li>
+                <li><a href="reportes.html">📈 Reportes</a></li>
+                <li><a href="caja.html">💵 Caja</a></li>
+                <li><a href="proveedores.html">🚚 Proveedores</a></li>
+                <li><a href="compras.html">🛒 Compras</a></li>
+                <li><a href="configuracion.html">⚙️ Config</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="welcome-section">
+            <h2>Bienvenido al Sistema POS</h2>
+            <p>Gestión profesional de punto de venta para tu tienda</p>
+        </div>
+
+        <!-- Estadísticas Rápidas -->
+        <div id="estadisticasDashboard" class="resumen-cards" style="margin-top: 2rem;">
+            <!-- Se carga dinámicamente -->
+        </div>
+
+        <div class="dashboard-cards">
+            <div class="card">
+                <div class="card-icon">📦</div>
+                <h3>Gestión de Inventario</h3>
+                <p>Control completo de stock, productos y valoración de inventario</p>
+                <a href="inventario.html" class="btn btn-primary">Ver Inventario</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛍️</div>
+                <h3>Gestión de Productos</h3>
+                <p>Administra productos, categorías y códigos de barras</p>
+                <a href="productos.html" class="btn btn-primary">Gestionar Productos</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <h3>Kardex</h3>
+                <p>Historial completo de movimientos de inventario</p>
+                <a href="kardex.html" class="btn btn-primary">Ver Kardex</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h3>Punto de Venta</h3>
+                <p>Realiza ventas rápidas con código de barras</p>
+                <a href="ventas.html" class="btn btn-primary">Ir a Ventas</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Gestión de Clientes</h3>
+                <p>Administra tu base de clientes</p>
+                <a href="clientes.html" class="btn btn-primary">Gestionar Clientes</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Sistema POS Profesional - Tienda. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
+

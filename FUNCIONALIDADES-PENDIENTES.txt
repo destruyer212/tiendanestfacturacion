@@ -1,0 +1,321 @@
+================================================================================
+FUNCIONALIDADES PENDIENTES - SISTEMA POS PROFESIONAL
+================================================================================
+Fecha: 2024
+Estado: Lista de tareas pendientes después de implementar Reportes y Compras
+================================================================================
+
+✅ YA IMPLEMENTADO:
+- Autenticación básica (login, JWT)
+- Gestión de productos, clientes, ventas
+- Inventario y Kardex
+- Reportes básicos (ventas, inventario, finanzas, clientes)
+- Proveedores y compras (completo: órdenes, facturas, pagos, estado de cuenta)
+
+================================================================================
+🔴 ALTA PRIORIDAD - IMPLEMENTAR PRIMERO
+================================================================================
+
+1. CONFIGURACIÓN AVANZADA
+   [ ] Impuestos configurables
+       - Configurar IGV (16% o 18%)
+       - Otros impuestos configurables
+       - Exoneraciones por producto
+       - Tabla: configuracion_impuestos
+   
+   [ ] Métodos de pago avanzados
+       - Crédito a clientes
+       - Cheques
+       - Monederos digitales (Yape, Plin, etc.)
+       - Transferencias bancarias
+       - Tabla: metodos_pago
+   
+   [ ] Configuración de impresoras
+       - Configuración de impresora térmica (80mm)
+       - Configuración de impresora A4
+       - Plantillas de impresión personalizables
+       - Tamaños de papel configurables
+       - Tabla: configuracion_impresoras
+
+2. AUDITORÍA Y LOGS
+   [ ] Sistema de auditoría completo
+       - Registro de todas las acciones (quién, qué, cuándo)
+       - Historial de cambios en productos, clientes, ventas
+       - Trazabilidad de movimientos
+       - IP de origen y detalles de sesión
+       - Tabla: auditoria_logs
+   
+   [ ] Reportes de auditoría
+       - Ver historial de cambios por usuario
+       - Ver historial de cambios por módulo
+       - Exportar logs de auditoría
+
+================================================================================
+🟠 MEDIA PRIORIDAD - SIGUIENTE FASE
+================================================================================
+
+3. GESTIÓN DE CAJA COMPLETA
+   [ ] Apertura de caja
+       - Registro de monto inicial
+       - Asignación de cajero
+       - Validación de usuario
+       - Tabla: aperturas_caja
+   
+   [ ] Cierre de caja
+       - Conteo de efectivo
+       - Conteo de tarjetas
+       - Diferencia (sobrante/faltante)
+       - Resumen de ventas del día
+       - Impresión de arqueo
+       - Tabla: cierres_caja
+   
+   [ ] Arqueo de caja
+       - Movimientos de caja (entradas/salidas)
+       - Transferencias entre cajas
+       - Ajustes de caja
+       - Tabla: movimientos_caja
+
+4. FACTURACIÓN AVANZADA
+   [ ] Tipos de comprobante
+       - Boleta de venta
+       - Factura (con RUC)
+       - Nota de crédito
+       - Nota de débito
+       - Guía de remisión
+   
+   [ ] Series y numeración
+       - Configuración de series
+       - Numeración automática
+       - Validación de series SUNAT
+       - Control de numeración
+       - Tabla: series_comprobantes
+   
+   [ ] Impresión de comprobantes
+       - Impresión de tickets (80mm)
+       - Impresión de facturas (A4)
+       - Plantillas personalizables
+       - Reimpresión de comprobantes
+
+5. PROMOCIONES Y DESCUENTOS
+   [ ] Descuentos
+       - Descuento por producto
+       - Descuento por cantidad
+       - Descuento por categoría
+       - Descuento por cliente
+       - Descuento por porcentaje/monto fijo
+       - Tabla: descuentos
+   
+   [ ] Promociones
+       - Promociones 2x1, 3x2
+       - Promociones por tiempo limitado
+       - Combos y paquetes
+       - Descuentos acumulativos
+       - Tabla: promociones
+
+6. CLIENTES AVANZADO
+   [ ] Historial completo de clientes
+       - Historial de compras detallado
+       - Ticket promedio
+       - Frecuencia de compra
+       - Productos preferidos
+   
+   [ ] Programa de fidelización
+       - Sistema de puntos
+       - Canje de puntos
+       - Niveles de cliente (Bronce, Plata, Oro)
+       - Beneficios por nivel
+       - Tabla: puntos_fidelizacion
+   
+   [ ] Créditos y cuentas por cobrar
+       - Ventas a crédito
+       - Control de pagos
+       - Estados de cuenta
+       - Recordatorios de pago
+       - Tabla: creditos_cliente, pagos_credito
+
+7. PRODUCTOS AVANZADO
+   [ ] Variantes de productos
+       - Tallas (S, M, L, XL)
+       - Colores
+       - Sabores
+       - Presentaciones
+       - Tabla: variantes_producto
+   
+   [ ] Lotes y fechas de vencimiento
+       - Control de lotes
+       - Fechas de vencimiento
+       - Alertas de productos próximos a vencer
+       - Rotación FIFO/LIFO
+       - Tabla: lotes_producto
+   
+   [ ] Precios especiales
+       - Precios por cliente
+       - Precios por cantidad
+       - Precios por fecha
+       - Listas de precios
+       - Tabla: precios_especiales
+   
+   [ ] Productos compuestos
+       - Kits y combos
+       - Recetas (BOM - Bill of Materials)
+       - Desensamblaje de kits
+       - Tabla: productos_compuestos
+
+================================================================================
+🟡 BAJA PRIORIDAD - FUTURO
+================================================================================
+
+8. INTEGRACIONES
+   [ ] Integración con bancos
+       - Conciliación bancaria
+       - Transferencias
+       - Pagos electrónicos
+   
+   [ ] Integración con sistemas contables
+       - Exportación a contabilidad
+       - Integración con sistemas ERP
+       - Sincronización de datos
+   
+   [ ] API externa completa
+       - API REST completa documentada
+       - Webhooks
+       - Integración con otros sistemas
+   
+   [ ] Integración con E-commerce
+       - Sincronización de inventario
+       - Sincronización de productos
+       - Sincronización de ventas
+
+9. BACKUP Y RESTAURACIÓN
+   [ ] Backup automático
+       - Backup programado
+       - Backup manual
+       - Almacenamiento en la nube
+       - Verificación de backups
+   
+   [ ] Restauración
+       - Restauración de datos
+       - Restauración selectiva
+       - Validación de integridad
+
+10. INTERFAZ Y UX
+    [ ] Temas personalizables
+        - Modo claro/oscuro
+        - Colores personalizables
+        - Layouts personalizables
+    
+    [ ] Atajos de teclado
+        - Navegación rápida
+        - Accesos directos
+        - Comandos rápidos
+    
+    [ ] Notificaciones
+        - Notificaciones en tiempo real
+        - Alertas de stock bajo
+        - Recordatorios
+        - Notificaciones push
+    
+    [ ] Búsqueda avanzada
+        - Búsqueda global
+        - Filtros avanzados
+        - Búsqueda por voz
+
+11. ALERTAS Y NOTIFICACIONES
+    [ ] Alertas de stock
+        - Stock mínimo
+        - Stock crítico
+        - Productos agotados
+        - Productos próximos a vencer
+    
+    [ ] Notificaciones de ventas
+        - Ventas importantes
+        - Objetivos alcanzados
+        - Anomalías detectadas
+
+12. ANALYTICS Y BUSINESS INTELLIGENCE
+    [ ] Análisis predictivo
+        - Predicción de ventas
+        - Análisis de tendencias
+        - Recomendaciones de productos
+    
+    [ ] Dashboards personalizables
+        - Widgets configurables
+        - Métricas personalizadas
+        - Exportación de datos
+
+13. MÓVIL Y MULTIDISPOSITIVO
+    [ ] Aplicación móvil
+        - App para Android/iOS
+        - Ventas desde móvil
+        - Consulta de inventario
+        - Notificaciones push
+    
+    [ ] Responsive mejorado
+        - Diseño adaptativo completo
+        - Touch-friendly
+        - Optimización para tablets
+
+================================================================================
+📋 RESUMEN DE TABLAS NECESARIAS
+================================================================================
+
+TABLAS ALTA PRIORIDAD:
+- configuracion_impuestos
+- metodos_pago
+- configuracion_impresoras
+- auditoria_logs
+- aperturas_caja
+- cierres_caja
+- movimientos_caja
+- series_comprobantes
+
+TABLAS MEDIA PRIORIDAD:
+- descuentos
+- promociones
+- puntos_fidelizacion
+- creditos_cliente
+- pagos_credito
+- variantes_producto
+- lotes_producto
+- precios_especiales
+- productos_compuestos
+
+================================================================================
+🎯 PLAN DE IMPLEMENTACIÓN RECOMENDADO
+================================================================================
+
+FASE 1 (ALTA PRIORIDAD):
+1. Configuración avanzada (impuestos, métodos de pago, impresoras)
+2. Auditoría y logs
+
+FASE 2 (MEDIA PRIORIDAD):
+3. Gestión de caja completa
+4. Facturación avanzada
+5. Promociones y descuentos
+
+FASE 3 (MEJORAS):
+6. Clientes avanzado
+7. Productos avanzado
+8. Alertas y notificaciones
+
+FASE 4 (FUTURO):
+9. Integraciones
+10. Backup y restauración
+11. Interfaz y UX avanzada
+12. Analytics y BI
+13. Móvil
+
+================================================================================
+NOTAS IMPORTANTES
+================================================================================
+
+- Todas las funcionalidades deben tener backend (NestJS) y frontend (React)
+- Las tablas deben seguir el mismo patrón de las existentes (id, createdAt, updatedAt)
+- Implementar validaciones en backend y frontend
+- Agregar tests unitarios cuando sea posible
+- Documentar APIs con Swagger/OpenAPI
+- Considerar migraciones de base de datos para nuevas tablas
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================

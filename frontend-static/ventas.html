@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto de Venta - Sistema POS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🏪 Sistema POS Profesional</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">📊 Dashboard</a></li>
+                <li><a href="ventas.html" class="active">💰 Ventas</a></li>
+                <li><a href="productos.html">🛍️ Productos</a></li>
+                <li><a href="inventario.html">📦 Inventario</a></li>
+                <li><a href="kardex.html">📋 Kardex</a></li>
+                <li><a href="clientes.html">👥 Clientes</a></li>
+                <li><a href="reportes.html">📈 Reportes</a></li>
+                <li><a href="caja.html">💵 Caja</a></li>
+                <li><a href="proveedores.html">🚚 Proveedores</a></li>
+                <li><a href="compras.html">🛒 Compras</a></li>
+                <li><a href="configuracion.html">⚙️ Config</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h2>💰 Punto de Venta</h2>
+                <p style="color: var(--text-light); margin-top: 0.5rem;">Escanea productos o búscalos manualmente</p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="limpiarCarrito()">🗑️ Limpiar</button>
+                <button class="btn btn-primary" onclick="cargarProductosVenta()">🔄 Actualizar</button>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem;">
+            <!-- Panel de Productos -->
+            <div class="card-form">
+                <h3>🛍️ Productos Disponibles</h3>
+                <div style="position: relative; margin-bottom: 1.5rem;">
+                    <input type="text" id="buscarProductoVenta" 
+                           placeholder="🔍 Buscar por código de barras, código o nombre..." 
+                           class="input-search" 
+                           onkeyup="buscarProducto()"
+                           style="width: 100%; padding-left: 3rem;">
+                    <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.25rem;">🔍</span>
+                </div>
+                <div id="listaProductos" style="max-height: 500px; overflow-y: auto; padding-right: 0.5rem;">
+                    <div class="spinner"></div>
+                    <p class="loading">Cargando productos...</p>
+                </div>
+            </div>
+
+            <!-- Panel de Venta -->
+            <div class="card-form" style="position: sticky; top: 100px;">
+                <h3>🛒 Carrito de Venta</h3>
+                <div id="carritoVenta" style="min-height: 350px; max-height: 400px; overflow-y: auto; margin-bottom: 1.5rem;">
+                    <div style="text-align: center; padding: 3rem; color: var(--text-light);">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🛒</div>
+                        <p>Agregue productos al carrito</p>
+                        <small>Use la pistola de código de barras o busque manualmente</small>
+                    </div>
+                </div>
+                
+                <div style="padding: 1.5rem; background: linear-gradient(135deg, #f8fafc, #f1f5f9); border-radius: 12px; border: 2px solid var(--border-color);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-color);">
+                        <strong style="font-size: 1.1rem;">Subtotal:</strong>
+                        <span id="subtotal" style="font-size: 1.1rem; font-weight: 700; color: var(--text-color);">S/ 0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-color);">
+                        <strong style="font-size: 1.1rem;">IVA (16%):</strong>
+                        <span id="impuesto" style="font-size: 1.1rem; font-weight: 700; color: var(--text-color);">S/ 0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 800; padding-top: 1rem; border-top: 3px solid var(--primary-color); margin-top: 1rem;">
+                        <strong style="color: var(--primary-color);">TOTAL:</strong>
+                        <span id="total" style="color: var(--primary-color);">S/ 0.00</span>
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem; display: grid; gap: 0.75rem;">
+                        <select id="metodoPago" class="select-filter" style="width: 100%;">
+                            <option value="EFECTIVO">💵 Efectivo</option>
+                            <option value="TARJETA">💳 Tarjeta</option>
+                            <option value="TRANSFERENCIA">🏦 Transferencia</option>
+                            <option value="CHEQUE">📝 Cheque</option>
+                        </select>
+                        <button class="btn btn-success" style="width: 100%; padding: 1.25rem; font-size: 1.1rem;" onclick="procesarVenta()">
+                            💳 Procesar Venta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Sistema POS Profesional - Tienda. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ventas.js"></script>
+</body>
+</html>

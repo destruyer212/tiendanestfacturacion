@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema POS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .login-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.5s;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .login-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-header p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 1rem;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .demo-users {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .demo-users h3 {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .demo-user {
+            background: #f8fafc;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .demo-user:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .demo-user strong {
+            color: var(--primary-color);
+        }
+
+        .demo-user small {
+            color: var(--text-light);
+            display: block;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>🏪 Sistema POS</h1>
+            <p>Inicia sesión para continuar</p>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Iniciando sesión...</p>
+        </div>
+
+        <form id="loginForm" onsubmit="login(event)">
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    required 
+                    autocomplete="username"
+                    placeholder="Ingresa tu usuario"
+                    autofocus
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required 
+                    autocomplete="current-password"
+                    placeholder="Ingresa tu contraseña"
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-login">
+                🔐 Iniciar Sesión
+            </button>
+        </form>
+
+        <div class="demo-users">
+            <h3>👥 Usuarios de Prueba (Click para usar)</h3>
+            <div class="demo-user" onclick="usarUsuario('admin', '123456')">
+                <strong>👑 Admin</strong>
+                <small>admin / 123456</small>
+            </div>
+            <div class="demo-user" onclick="usarUsuario('supervisor', '123456')">
+                <strong>👔 Supervisor</strong>
+                <small>supervisor / 123456</small>
+            </div>
+            <div class="demo-user" onclick="usarUsuario('vendedor1', '123456')">
+                <strong>💼 Vendedor</strong>
+                <small>vendedor1 / 123456</small>
+            </div>
+            <div class="demo-user" onclick="usarUsuario('cajero1', '123456')">
+                <strong>💰 Cajero</strong>
+                <small>cajero1 / 123456</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000/api';
+
+        function mostrarError(mensaje) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = mensaje;
+            errorDiv.classList.add('show');
+            setTimeout(() => {
+                errorDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        function mostrarLoading(mostrar) {
+            const loading = document.getElementById('loading');
+            if (mostrar) {
+                loading.classList.add('show');
+            } else {
+                loading.classList.remove('show');
+            }
+        }
+
+        function usarUsuario(username, password) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+        }
+
+        // Verificar si el servidor está disponible
+        async function verificarServidor() {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
+                
+                const response = await fetch(`${API_BASE_URL}/health`, {
+                    method: 'GET',
+                    signal: controller.signal,
+                }).catch((err) => {
+                    clearTimeout(timeoutId);
+                    throw err;
+                });
+                
+                clearTimeout(timeoutId);
+                return response.ok;
+            } catch (error) {
+                console.log('Error verificando servidor:', error);
+                return false;
+            }
+        }
+
+        async function login(event) {
+            event.preventDefault();
+            mostrarLoading(true);
+            document.getElementById('errorMessage').classList.remove('show');
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Verificar primero si el servidor está disponible (opcional, no bloquea)
+            try {
+                const servidorDisponible = await verificarServidor();
+                if (!servidorDisponible) {
+                    console.warn('El endpoint de salud no respondió, pero continuamos con el login...');
+                }
+            } catch (error) {
+                console.warn('Error al verificar servidor, continuamos con el login...', error);
+            }
+
+            const controller = new AbortController();
+            let timeoutId = null;
+
+            try {
+                // Agregar timeout de 30 segundos (aumentado para dar más tiempo al servidor)
+                timeoutId = setTimeout(() => {
+                    if (!controller.signal.aborted) {
+                        console.warn('Timeout activado: el servidor no respondió en 30 segundos');
+                        controller.abort();
+                    }
+                }, 30000);
+
+                console.log('Enviando petición de login a:', `${API_BASE_URL}/auth/login`);
+                const startTime = Date.now();
+                
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password }),
+                    signal: controller.signal,
+                });
+
+                // Limpiar timeout inmediatamente cuando recibimos respuesta
+                if (timeoutId) {
+                    clearTimeout(timeoutId);
+                    timeoutId = null;
+                }
+                
+                const elapsedTime = Date.now() - startTime;
+                console.log(`Respuesta recibida en ${elapsedTime}ms:`, response.status, response.statusText);
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({ 
+                        message: `Error ${response.status}: ${response.statusText}` 
+                    }));
+                    throw new Error(errorData.message || `Error ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+
+                // Guardar token y datos del usuario
+                localStorage.setItem('token', data.access_token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+
+                // Redirigir al dashboard
+                window.location.href = 'index.html';
+            } catch (error) {
+                // Limpiar timeout en caso de error
+                if (timeoutId) {
+                    clearTimeout(timeoutId);
+                    timeoutId = null;
+                }
+
+                mostrarLoading(false);
+                
+                // Manejar diferentes tipos de errores
+                if (error.name === 'AbortError' || 
+                    error.message === 'TIMEOUT_ERROR' ||
+                    error.message === 'signal is aborted without reason' ||
+                    error.message.includes('aborted')) {
+                    mostrarError('⏱️ Tiempo de espera agotado. El servidor no respondió a tiempo. Posibles causas:\n• El servidor está bloqueado esperando MySQL\n• Hay un error en el servidor\n• Verifica los logs del servidor en la terminal');
+                } else if (error.message.includes('Failed to fetch') || 
+                          error.message.includes('NetworkError') ||
+                          error.message.includes('ERR_CONNECTION_REFUSED') ||
+                          error.message.includes('ERR_INTERNET_DISCONNECTED')) {
+                    mostrarError('❌ No se pudo conectar al servidor. Verifica que esté corriendo en http://localhost:3000');
+                } else {
+                    mostrarError(error.message || 'Error al iniciar sesión. Verifica tus credenciales.');
+                }
+                console.error('Error en login:', error);
+                console.error('Detalles del error:', {
+                    name: error.name,
+                    message: error.message,
+                    stack: error.stack
+                });
+            }
+        }
+
+        // Verificar si ya está logueado
+        if (localStorage.getItem('token')) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

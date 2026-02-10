@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Sistema POS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🏪 Sistema POS Profesional</h1>
+            <div id="userInfo" style="display: flex; align-items: center; gap: 1rem; margin-left: auto; margin-right: 1rem;"></div>
+            <ul class="nav-menu">
+                <li><a href="index.html">📊 Dashboard</a></li>
+                <li><a href="ventas.html">💰 Ventas</a></li>
+                <li><a href="productos.html">🛍️ Productos</a></li>
+                <li><a href="inventario.html">📦 Inventario</a></li>
+                <li><a href="kardex.html">📋 Kardex</a></li>
+                <li><a href="clientes.html">👥 Clientes</a></li>
+                <li><a href="reportes.html">📈 Reportes</a></li>
+                <li><a href="caja.html">💵 Caja</a></li>
+                <li><a href="proveedores.html">🚚 Proveedores</a></li>
+                <li><a href="compras.html">🛒 Compras</a></li>
+                <li><a href="configuracion.html" class="active">⚙️ Config</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h2>⚙️ Configuración del Sistema</h2>
+                <p style="color: var(--text-light); margin-top: 0.5rem;">Ajustes generales, usuarios y preferencias</p>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin-top: 2rem;">
+            <!-- Menú Lateral -->
+            <div class="card-form">
+                <h3>📑 Secciones</h3>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.5rem;">
+                    <button class="btn btn-secondary" onclick="mostrarSeccion('general')" style="width: 100%; text-align: left; justify-content: flex-start;">
+                        ⚙️ General
+                    </button>
+                    <button class="btn btn-secondary" onclick="mostrarSeccion('usuarios')" style="width: 100%; text-align: left; justify-content: flex-start;">
+                        👥 Usuarios
+                    </button>
+                    <button class="btn btn-secondary" onclick="mostrarSeccion('empresa')" style="width: 100%; text-align: left; justify-content: flex-start;">
+                        🏢 Empresa
+                    </button>
+                    <button class="btn btn-secondary" onclick="mostrarSeccion('ventas')" style="width: 100%; text-align: left; justify-content: flex-start;">
+                        💰 Ventas
+                    </button>
+                    <button class="btn btn-secondary" onclick="mostrarSeccion('inventario')" style="width: 100%; text-align: left; justify-content: flex-start;">
+                        📦 Inventario
+                    </button>
+                    <button class="btn btn-secondary" onclick="mostrarSeccion('backup')" style="width: 100%; text-align: left; justify-content: flex-start;">
+                        💾 Backup
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenido de Configuración -->
+            <div>
+                <!-- Sección General -->
+                <div id="seccion-general" class="card-form">
+                    <h3>⚙️ Configuración General</h3>
+                    <form id="formGeneral" onsubmit="guardarConfiguracion(event, 'general')">
+                        <div class="form-group">
+                            <label>Nombre del Sistema</label>
+                            <input type="text" id="nombreSistema" class="input-field" placeholder="Sistema POS Profesional">
+                        </div>
+                        <div class="form-group">
+                            <label>Moneda</label>
+                            <select id="moneda" class="input-field">
+                                <option value="PEN">Soles (S/)</option>
+                                <option value="USD">Dólares ($)</option>
+                                <option value="EUR">Euros (€)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Formato de Fecha</label>
+                            <select id="formatoFecha" class="input-field">
+                                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Zona Horaria</label>
+                            <select id="zonaHoraria" class="input-field">
+                                <option value="America/Lima">Lima, Perú (GMT-5)</option>
+                                <option value="America/Mexico_City">Ciudad de México (GMT-6)</option>
+                                <option value="America/Bogota">Bogotá, Colombia (GMT-5)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="mostrarStock" style="margin-right: 0.5rem;">
+                                Mostrar stock en punto de venta
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="imprimirAutomatico" style="margin-right: 0.5rem;">
+                                Imprimir ticket automáticamente
+                            </label>
+                        </div>
+                        <div style="margin-top: 1.5rem;">
+                            <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sección Usuarios -->
+                <div id="seccion-usuarios" class="card-form" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h3>👥 Gestión de Usuarios</h3>
+                        <button class="btn btn-success" onclick="abrirModalNuevoUsuario()">➕ Nuevo Usuario</button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Nombre</th>
+                                    <th>Email</th>
+                                    <th>Rol</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaUsuarios">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-light);">
+                                        <div class="spinner"></div>
+                                        <p>Cargando usuarios...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sección Empresa -->
+                <div id="seccion-empresa" class="card-form" style="display: none;">
+                    <h3>🏢 Información de la Empresa</h3>
+                    <form id="formEmpresa" onsubmit="guardarConfiguracion(event, 'empresa')">
+                        <div class="form-group">
+                            <label>Razón Social</label>
+                            <input type="text" id="razonSocial" class="input-field" placeholder="Nombre de la empresa">
+                        </div>
+                        <div class="form-group">
+                            <label>RUC</label>
+                            <input type="text" id="ruc" class="input-field" placeholder="12345678901">
+                        </div>
+                        <div class="form-group">
+                            <label>Dirección</label>
+                            <textarea id="direccionEmpresa" class="input-field" rows="3" placeholder="Dirección completa"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" id="telefonoEmpresa" class="input-field" placeholder="987654321">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="emailEmpresa" class="input-field" placeholder="empresa@ejemplo.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Logo (URL)</label>
+                            <input type="url" id="logoEmpresa" class="input-field" placeholder="https://ejemplo.com/logo.png">
+                        </div>
+                        <div style="margin-top: 1.5rem;">
+                            <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sección Ventas -->
+                <div id="seccion-ventas" class="card-form" style="display: none;">
+                    <h3>💰 Configuración de Ventas</h3>
+                    <form id="formVentas" onsubmit="guardarConfiguracion(event, 'ventas')">
+                        <div class="form-group">
+                            <label>Porcentaje de IVA (%)</label>
+                            <input type="number" id="porcentajeIVA" class="input-field" step="0.01" min="0" max="100" value="16" placeholder="16">
+                        </div>
+                        <div class="form-group">
+                            <label>Métodos de Pago Permitidos</label>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
+                                <label><input type="checkbox" id="pagoEfectivo" checked style="margin-right: 0.5rem;"> Efectivo</label>
+                                <label><input type="checkbox" id="pagoTarjeta" checked style="margin-right: 0.5rem;"> Tarjeta</label>
+                                <label><input type="checkbox" id="pagoTransferencia" checked style="margin-right: 0.5rem;"> Transferencia</label>
+                                <label><input type="checkbox" id="pagoYape" style="margin-right: 0.5rem;"> Yape/Plin</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="requerirCliente" style="margin-right: 0.5rem;">
+                                Requerir cliente en ventas
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="permitirDescuentos" checked style="margin-right: 0.5rem;">
+                                Permitir descuentos manuales
+                            </label>
+                        </div>
+                        <div style="margin-top: 1.5rem;">
+                            <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sección Inventario -->
+                <div id="seccion-inventario" class="card-form" style="display: none;">
+                    <h3>📦 Configuración de Inventario</h3>
+                    <form id="formInventario" onsubmit="guardarConfiguracion(event, 'inventario')">
+                        <div class="form-group">
+                            <label>Stock Mínimo por Defecto</label>
+                            <input type="number" id="stockMinimo" class="input-field" min="0" value="10" placeholder="10">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="alertasStock" checked style="margin-right: 0.5rem;">
+                                Activar alertas de stock bajo
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="controlLotes" style="margin-right: 0.5rem;">
+                                Control de lotes y fechas de vencimiento
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="ventaSinStock" style="margin-right: 0.5rem;">
+                                Permitir venta sin stock
+                            </label>
+                        </div>
+                        <div style="margin-top: 1.5rem;">
+                            <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sección Backup -->
+                <div id="seccion-backup" class="card-form" style="display: none;">
+                    <h3>💾 Backup y Restauración</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
+                        <div class="card" style="padding: 1.5rem;">
+                            <h4 style="margin-bottom: 0.5rem;">📥 Crear Backup</h4>
+                            <p style="color: var(--text-light); margin-bottom: 1rem;">Crea una copia de seguridad de todos los datos</p>
+                            <button class="btn btn-primary" onclick="crearBackup()">💾 Crear Backup</button>
+                        </div>
+                        <div class="card" style="padding: 1.5rem;">
+                            <h4 style="margin-bottom: 0.5rem;">📤 Restaurar Backup</h4>
+                            <p style="color: var(--text-light); margin-bottom: 1rem;">Restaura los datos desde un archivo de backup</p>
+                            <input type="file" id="archivoBackup" accept=".json,.sql" style="margin-bottom: 1rem;">
+                            <button class="btn btn-warning" onclick="restaurarBackup()">📤 Restaurar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Sistema POS Profesional - Tienda. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/configuracion.js"></script>
+</body>
+</html>

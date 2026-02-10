@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kardex de Inventario - Sistema POS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🏪 Sistema POS Profesional</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">📊 Dashboard</a></li>
+                <li><a href="ventas.html">💰 Ventas</a></li>
+                <li><a href="productos.html">🛍️ Productos</a></li>
+                <li><a href="inventario.html">📦 Inventario</a></li>
+                <li><a href="kardex.html" class="active">📋 Kardex</a></li>
+                <li><a href="clientes.html">👥 Clientes</a></li>
+                <li><a href="reportes.html">📈 Reportes</a></li>
+                <li><a href="caja.html">💵 Caja</a></li>
+                <li><a href="proveedores.html">🚚 Proveedores</a></li>
+                <li><a href="compras.html">🛒 Compras</a></li>
+                <li><a href="configuracion.html">⚙️ Config</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h2>📋 Kardex de Inventario</h2>
+                <p style="color: var(--text-light); margin-top: 0.5rem;">Historial completo de movimientos de inventario</p>
+            </div>
+            <button class="btn btn-primary" onclick="cargarKardex()">🔄 Actualizar</button>
+        </div>
+
+        <!-- Resumen del Kardex -->
+        <div id="resumenKardex" class="resumen-cards" style="display: none;">
+            <!-- Se llena dinámicamente -->
+        </div>
+
+        <!-- Filtros Avanzados -->
+        <div class="filtros-section">
+            <div class="filtro-group">
+                <label>Producto</label>
+                <select id="filtroProducto" class="select-filter" onchange="filtrarKardex()">
+                    <option value="">Todos los productos</option>
+                </select>
+            </div>
+            <div class="filtro-group">
+                <label>Fecha Inicio</label>
+                <input type="date" id="fechaInicio" class="input-date" onchange="filtrarKardex()">
+            </div>
+            <div class="filtro-group">
+                <label>Fecha Fin</label>
+                <input type="date" id="fechaFin" class="input-date" onchange="filtrarKardex()">
+            </div>
+            <div class="filtro-group">
+                <label>Tipo de Movimiento</label>
+                <select id="filtroTipo" class="select-filter" onchange="filtrarKardex()">
+                    <option value="">Todos los tipos</option>
+                    <option value="ENTRADA">📥 Entrada</option>
+                    <option value="SALIDA">📤 Salida</option>
+                    <option value="AJUSTE">⚙️ Ajuste</option>
+                </select>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: end;">
+                <button class="btn btn-secondary" onclick="limpiarFiltrosKardex()">🔄 Limpiar</button>
+                <button class="btn btn-primary" onclick="exportarKardex()">📥 Exportar</button>
+            </div>
+        </div>
+
+        <!-- Formulario para Nuevo Movimiento -->
+        <div class="card-form">
+            <h3>➕ Registrar Nuevo Movimiento de Inventario</h3>
+            <form id="formMovimiento" onsubmit="crearMovimiento(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Producto *</label>
+                        <select id="productoId" required>
+                            <option value="">Seleccione un producto</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Movimiento *</label>
+                        <select id="tipoMovimiento" required onchange="actualizarPlaceholderCantidad()">
+                            <option value="">Seleccione tipo</option>
+                            <option value="ENTRADA">📥 Entrada</option>
+                            <option value="SALIDA">📤 Salida</option>
+                            <option value="AJUSTE">⚙️ Ajuste</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad *</label>
+                        <input type="number" id="cantidad" min="1" step="1" required placeholder="Ingrese cantidad">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Precio Unitario (S/)</label>
+                        <input type="number" id="precioUnitario" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Motivo</label>
+                        <input type="text" id="motivo" placeholder="Ej: Compra, Venta, Ajuste de inventario, Devolución">
+                    </div>
+                    <div class="form-group">
+                        <label>Referencia</label>
+                        <input type="text" id="referencia" placeholder="Número de factura, orden, guía, etc.">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button type="submit" class="btn btn-success">💾 Guardar Movimiento</button>
+                    <button type="reset" class="btn btn-secondary">🔄 Limpiar Formulario</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tabla de Kardex -->
+        <div class="table-container">
+            <div style="padding: 1.5rem; border-bottom: 2px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="color: var(--primary-color); font-size: 1.25rem; font-weight: 700;">Historial de Movimientos</h3>
+                <span id="contadorMovimientos" style="color: var(--text-light); font-weight: 600;">0 movimientos</span>
+            </div>
+            <table class="data-table" id="tablaKardex">
+                <thead>
+                    <tr>
+                        <th>Fecha y Hora</th>
+                        <th>Producto</th>
+                        <th>Tipo</th>
+                        <th>Cantidad</th>
+                        <th>Stock Anterior</th>
+                        <th>Stock Nuevo</th>
+                        <th>Precio Unit.</th>
+                        <th>Motivo</th>
+                        <th>Referencia</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyKardex">
+                    <tr>
+                        <td colspan="9" class="loading">
+                            <div class="spinner"></div>
+                            <p>Cargando kardex...</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Sistema POS Profesional - Tienda. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/kardex.js"></script>
+</body>
+</html>

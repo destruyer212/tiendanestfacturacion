@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras - Sistema POS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🏪 Sistema POS Profesional</h1>
+            <div id="userInfo" style="display: flex; align-items: center; gap: 1rem; margin-left: auto; margin-right: 1rem;"></div>
+            <ul class="nav-menu">
+                <li><a href="index.html">📊 Dashboard</a></li>
+                <li><a href="ventas.html">💰 Ventas</a></li>
+                <li><a href="productos.html">🛍️ Productos</a></li>
+                <li><a href="inventario.html">📦 Inventario</a></li>
+                <li><a href="kardex.html">📋 Kardex</a></li>
+                <li><a href="clientes.html">👥 Clientes</a></li>
+                <li><a href="reportes.html">📈 Reportes</a></li>
+                <li><a href="caja.html">💵 Caja</a></li>
+                <li><a href="proveedores.html">🚚 Proveedores</a></li>
+                <li><a href="compras.html" class="active">🛒 Compras</a></li>
+                <li><a href="configuracion.html">⚙️ Config</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h2>🛒 Gestión de Compras</h2>
+                <p style="color: var(--text-light); margin-top: 0.5rem;">Órdenes de compra y registro de facturas</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-success" onclick="mostrarVista('ordenes')">📋 Órdenes</button>
+                <button class="btn btn-info" onclick="mostrarVista('compras')">🧾 Compras</button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color);">
+            <button id="tabOrdenes" class="tab-button active" onclick="mostrarVista('ordenes')">📋 Órdenes de Compra</button>
+            <button id="tabCompras" class="tab-button" onclick="mostrarVista('compras')">🧾 Compras Registradas</button>
+        </div>
+
+        <!-- Vista Órdenes -->
+        <div id="vistaOrdenes" class="vista-activa">
+            <div class="card-form">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>📋 Órdenes de Compra</h3>
+                    <button class="btn btn-primary" onclick="abrirModalNuevaOrden()">➕ Nueva Orden</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Proveedor</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaOrdenes">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-light);">
+                                    <div class="spinner"></div>
+                                    <p>Cargando órdenes...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista Compras -->
+        <div id="vistaCompras" class="vista-oculta">
+            <div class="card-form">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>🧾 Compras Registradas</h3>
+                    <button class="btn btn-primary" onclick="abrirModalNuevaCompra()">➕ Nueva Compra</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Documento</th>
+                                <th>Proveedor</th>
+                                <th>Fecha</th>
+                                <th>Tipo</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCompras">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-light);">
+                                    <div class="spinner"></div>
+                                    <p>Cargando compras...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Nueva Orden -->
+    <div id="modalNuevaOrden" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>➕ Nueva Orden de Compra</h3>
+                <span class="close" onclick="cerrarModalNuevaOrden()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-light); margin-bottom: 1rem;">
+                    Para crear órdenes de compra, por favor usa la aplicación React en <strong>http://localhost:5173</strong>
+                </p>
+                <p style="color: var(--text-light);">
+                    Esta funcionalidad completa está disponible en la versión React del sistema.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="cerrarModalNuevaOrden()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nueva Compra -->
+    <div id="modalNuevaCompra" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>➕ Registrar Nueva Compra</h3>
+                <span class="close" onclick="cerrarModalNuevaCompra()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-light); margin-bottom: 1rem;">
+                    Para registrar compras, por favor usa la aplicación React en <strong>http://localhost:5173</strong>
+                </p>
+                <p style="color: var(--text-light);">
+                    Esta funcionalidad completa está disponible en la versión React del sistema.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="cerrarModalNuevaCompra()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Sistema POS Profesional - Tienda. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        let vistaActual = 'ordenes';
+
+        function mostrarVista(vista) {
+            vistaActual = vista;
+            
+            // Ocultar todas las vistas
+            document.getElementById('vistaOrdenes').classList.remove('vista-activa');
+            document.getElementById('vistaOrdenes').classList.add('vista-oculta');
+            document.getElementById('vistaCompras').classList.remove('vista-activa');
+            document.getElementById('vistaCompras').classList.add('vista-oculta');
+            
+            // Desactivar todos los tabs
+            document.getElementById('tabOrdenes').classList.remove('active');
+            document.getElementById('tabCompras').classList.remove('active');
+            
+            // Mostrar vista seleccionada
+            if (vista === 'ordenes') {
+                document.getElementById('vistaOrdenes').classList.remove('vista-oculta');
+                document.getElementById('vistaOrdenes').classList.add('vista-activa');
+                document.getElementById('tabOrdenes').classList.add('active');
+                cargarOrdenes();
+            } else {
+                document.getElementById('vistaCompras').classList.remove('vista-oculta');
+                document.getElementById('vistaCompras').classList.add('vista-activa');
+                document.getElementById('tabCompras').classList.add('active');
+                cargarCompras();
+            }
+        }
+
+        async function cargarOrdenes() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const response = await fetch('/api/compras/ordenes', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) throw new Error('Error al cargar órdenes');
+
+                const ordenes = await response.json();
+                const tbody = document.getElementById('tablaOrdenes');
+                
+                if (ordenes.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-light);">No hay órdenes de compra</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = ordenes.map(orden => `
+                    <tr>
+                        <td><strong>#${orden.id}</strong></td>
+                        <td>${orden.proveedor?.nombre || 'N/A'}</td>
+                        <td>${new Date(orden.fecha).toLocaleDateString('es-ES')}</td>
+                        <td><span class="badge ${getBadgeClass(orden.estado)}">${orden.estado}</span></td>
+                        <td><strong>S/ ${Number(orden.total).toFixed(2)}</strong></td>
+                        <td>
+                            ${orden.estado === 'BORRADOR' ? '<button class="btn btn-sm btn-success" onclick="aprobarOrden(' + orden.id + ')">✅ Aprobar</button>' : ''}
+                            ${orden.estado === 'APROBADA' ? '<button class="btn btn-sm btn-info" onclick="recibirOrden(' + orden.id + ')">📦 Recibir</button>' : ''}
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('tablaOrdenes').innerHTML = 
+                    '<tr><td colspan="6" style="text-align: center; padding: 3rem; color: var(--danger);">Error al cargar órdenes</td></tr>';
+            }
+        }
+
+        async function cargarCompras() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const response = await fetch('/api/compras', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) throw new Error('Error al cargar compras');
+
+                const compras = await response.json();
+                const tbody = document.getElementById('tablaCompras');
+                
+                if (compras.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-light);">No hay compras registradas</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = compras.map(compra => `
+                    <tr>
+                        <td><strong>${compra.numeroDocumento}</strong></td>
+                        <td>${compra.proveedor?.nombre || 'N/A'}</td>
+                        <td>${new Date(compra.fechaEmision).toLocaleDateString('es-ES')}</td>
+                        <td>${compra.tipoDocumento}</td>
+                        <td><span class="badge ${getBadgeClassCompra(compra.estado)}">${compra.estado}</span></td>
+                        <td><strong>S/ ${Number(compra.total).toFixed(2)}</strong></td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('tablaCompras').innerHTML = 
+                    '<tr><td colspan="6" style="text-align: center; padding: 3rem; color: var(--danger);">Error al cargar compras</td></tr>';
+            }
+        }
+
+        function getBadgeClass(estado) {
+            const estados = {
+                'BORRADOR': 'badge-warning',
+                'APROBADA': 'badge-success',
+                'RECIBIDA': 'badge-info',
+                'ANULADA': 'badge-danger'
+            };
+            return estados[estado] || 'badge-secondary';
+        }
+
+        function getBadgeClassCompra(estado) {
+            const estados = {
+                'PENDIENTE': 'badge-warning',
+                'PAGADA': 'badge-success',
+                'ANULADA': 'badge-danger'
+            };
+            return estados[estado] || 'badge-secondary';
+        }
+
+        async function aprobarOrden(id) {
+            if (!confirm('¿Aprobar esta orden de compra?')) return;
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`/api/compras/ordenes/${id}/estado`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ estado: 'APROBADA' })
+                });
+                if (!response.ok) throw new Error('Error al aprobar orden');
+                cargarOrdenes();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function recibirOrden(id) {
+            if (!confirm('¿Marcar esta orden como recibida?')) return;
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`/api/compras/ordenes/${id}/estado`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ estado: 'RECIBIDA' })
+                });
+                if (!response.ok) throw new Error('Error al recibir orden');
+                cargarOrdenes();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        function abrirModalNuevaOrden() {
+            document.getElementById('modalNuevaOrden').style.display = 'flex';
+        }
+
+        function cerrarModalNuevaOrden() {
+            document.getElementById('modalNuevaOrden').style.display = 'none';
+        }
+
+        function abrirModalNuevaCompra() {
+            document.getElementById('modalNuevaCompra').style.display = 'flex';
+        }
+
+        function cerrarModalNuevaCompra() {
+            document.getElementById('modalNuevaCompra').style.display = 'none';
+        }
+
+        // Cargar datos al iniciar
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarOrdenes();
+        });
+    </script>
+    <style>
+        .vista-activa {
+            display: block;
+        }
+        .vista-oculta {
+            display: none;
+        }
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .tab-button:hover {
+            color: var(--primary);
+        }
+    </style>
+</body>
+</html>

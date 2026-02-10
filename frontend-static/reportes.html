@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - Sistema POS</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🏪 Sistema POS Profesional</h1>
+            <div id="userInfo" style="display: flex; align-items: center; gap: 1rem; margin-left: auto; margin-right: 1rem;"></div>
+            <ul class="nav-menu">
+                <li><a href="index.html">📊 Dashboard</a></li>
+                <li><a href="ventas.html">💰 Ventas</a></li>
+                <li><a href="productos.html">🛍️ Productos</a></li>
+                <li><a href="inventario.html">📦 Inventario</a></li>
+                <li><a href="kardex.html">📋 Kardex</a></li>
+                <li><a href="clientes.html">👥 Clientes</a></li>
+                <li><a href="reportes.html" class="active">📈 Reportes</a></li>
+                <li><a href="caja.html">💵 Caja</a></li>
+                <li><a href="proveedores.html">🚚 Proveedores</a></li>
+                <li><a href="compras.html">🛒 Compras</a></li>
+                <li><a href="configuracion.html">⚙️ Config</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h2>📈 Reportes y Análisis</h2>
+                <p style="color: var(--text-light); margin-top: 0.5rem;">Análisis detallado de ventas, inventario y rendimiento</p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="exportarReporte()">📥 Exportar</button>
+                <button class="btn btn-primary" onclick="generarReporte()">🔄 Generar</button>
+            </div>
+        </div>
+
+        <!-- Filtros de Fecha -->
+        <div class="filtros-section">
+            <div class="filtro-group">
+                <label>📅 Fecha Inicio</label>
+                <input type="date" id="fechaInicio" class="input-filter" onchange="aplicarFiltros()">
+            </div>
+            <div class="filtro-group">
+                <label>📅 Fecha Fin</label>
+                <input type="date" id="fechaFin" class="input-filter" onchange="aplicarFiltros()">
+            </div>
+            <div class="filtro-group">
+                <label>📊 Tipo de Reporte</label>
+                <select id="tipoReporte" class="select-filter" onchange="cambiarTipoReporte()">
+                    <option value="ventas">Ventas</option>
+                    <option value="productos">Productos Más Vendidos</option>
+                    <option value="clientes">Clientes</option>
+                    <option value="inventario">Inventario</option>
+                    <option value="caja">Caja</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Resumen de Estadísticas -->
+        <div class="resumen-cards" id="resumenReportes" style="margin-top: 2rem;">
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background: linear-gradient(135deg, #10b981, #059669);">💰</div>
+                <div>
+                    <h3 id="totalVentas">S/ 0.00</h3>
+                    <p>Total Ventas</p>
+                </div>
+            </div>
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">📦</div>
+                <div>
+                    <h3 id="totalProductos">0</h3>
+                    <p>Productos Vendidos</p>
+                </div>
+            </div>
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">👥</div>
+                <div>
+                    <h3 id="totalClientes">0</h3>
+                    <p>Clientes Atendidos</p>
+                </div>
+            </div>
+            <div class="resumen-card">
+                <div class="resumen-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">📊</div>
+                <div>
+                    <h3 id="promedioVenta">S/ 0.00</h3>
+                    <p>Promedio por Venta</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos y Tablas -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem;">
+            <!-- Gráfico Principal -->
+            <div class="card-form">
+                <h3 id="tituloGrafico">📊 Ventas por Día</h3>
+                <div style="position: relative; height: 400px;">
+                    <canvas id="graficoPrincipal"></canvas>
+                </div>
+            </div>
+
+            <!-- Top Productos -->
+            <div class="card-form">
+                <h3>🏆 Top 5 Productos</h3>
+                <div id="topProductos" style="min-height: 400px;">
+                    <div class="spinner"></div>
+                    <p class="loading">Cargando...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Detalles -->
+        <div class="card-form" style="margin-top: 2rem;">
+            <h3 id="tituloTabla">📋 Detalle de Ventas</h3>
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr id="encabezadoTabla">
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Productos</th>
+                            <th>Total</th>
+                            <th>Método Pago</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaReportes">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-light);">
+                                <div class="spinner"></div>
+                                <p>Cargando datos...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Sistema POS Profesional - Tienda. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/reportes.js"></script>
+</body>
+</html>
